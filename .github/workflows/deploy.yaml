@@ -26,15 +26,16 @@ jobs:
           python-version: '3.x'
 
       - name: Fetch Haiku Host Tools (package_repo)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p bin
-          curl -sL https://raw.githubusercontent.com/haiku/haiku-toolchains-ubuntu/master/fetch.sh -o fetch.sh
-          chmod +x fetch.sh
-          
-          # Lade die vorkompilierten Linux Host-Tools von Haiku herunter
-          HOSTTOOLS_URL=$(./fetch.sh --hosttools)
-          # the release is a zip now (it was a tar.xz), without a top level directory
-          curl -sL "$HOSTTOOLS_URL" -o hosttools.zip
+          # the newest prebuilt Linux host tools of Haiku, asked with the token of the run (Haiku's fetch.sh asks the API without one, which GitHub refuses
+          # to busy runners: "Unable to fetch releases from GitHub API", exit 2)
+          TAG=$(gh api 'repos/haiku/haiku-toolchains-ubuntu/releases?per_page=50' --jq '[.[] | select(.tag_name | startswith("hosttools-"))][0].tag_name')
+          echo "host tools: $TAG"
+          # the release is a zip (it was a tar.xz), without a top level directory
+          gh release download "$TAG" -R haiku/haiku-toolchains-ubuntu -p "x86_64-linux-$TAG.zip" -O hosttools.zip
           unzip -q hosttools.zip -d bin/
           chmod +x bin/*
           
