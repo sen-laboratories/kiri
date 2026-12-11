@@ -35,7 +35,7 @@ To remove the repository again: `pkgman drop-repo "SEN Labs Kiri (x86_64)"`.
 | `akita` | the Tracker of SEN: the file manager with relations. Replaces Tracker at the next login (the command `akita` switches: `akita start`, `akita stop`) |
 | `sen_oni` | the ontology installer: puts the MIME types of the ontology packages into the MIME database (`sen_oni --update`) |
 | `sen_ontology_core` | the core ontology of SEN: relations, classifications, entities |
-| `sen_ontology_books`, `sen_ontology_movies`, `sen_ontology_music`, `sen_ontology_papers`, `sen_ontology_people`, `sen_ontology_sourcecode` | ontologies for these domains (they need `sen_ontology_core`) |
+| `sen_ontology_books`, `sen_ontology_movies`, `sen_ontology_papers`, `sen_ontology_people`, `sen_ontology_sourcecode` | ontologies for these domains (they need `sen_ontology_core`) |
 | `sen_ontology_spatial` | places and locations, and the spatial relations between them: within, covered by, touches, overlaps, equal to, what is nearby a place, located near (needs `sen_ontology_core`) |
 | `sen_ontology_temporal` | events, calendars and the times of things: start, end and duration (exact or fuzzy, in EDTF), the temporal relations between them (before, meets, overlaps, during, equals) and the relations of an event (attendees, place, series, description) (needs `sen_ontology_core`) |
 | `sen_filetypes` | FileTypes with the fields for lists of values (`SEN:is_list`); `sen_core` needs it |
@@ -57,6 +57,7 @@ To remove the repository again: `pkgman drop-repo "SEN Labs Kiri (x86_64)"`.
 | `toji` | a universal document reader for Haiku, extended for SEN |
 | `mupdf1.28`, `mupdf1.28_devel` | the MuPDF library that Toji renders with (and its headers) |
 | `qpdf`, `qpdf_devel` | the qpdf library (HaikuPorts has no recipe); the PDF extractor needs it |
+| `plutobook`, `plutobook_devel` | the PlutoBook HTML rendering library (HaikuPorts has no recipe); Paperboy draws the previews of web publications with it |
 
 More SEN packages come here as they are published. Look at what is there now with
 `pkgman search -a` (all repositories) or on [kiri.sen-labs.org/x86_64/packages](https://kiri.sen-labs.org/x86_64/packages/).
