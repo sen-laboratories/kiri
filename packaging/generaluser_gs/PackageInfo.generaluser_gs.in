@@ -1,0 +1,32 @@
+name			generaluser_gs
+version			@VERSION@
+architecture	any
+summary			"The GeneralUser GS SoundFont for the MIDI Kit"
+description		"GeneralUser GS is a General MIDI and Roland GS compatible SoundFont bank
+by S. Christian Collins with 261 instrument presets and 13 drum kits and a low
+memory footprint. The software synthesiser of Haiku's MIDI Kit plays with it
+instead of the small default SoundFont when it is chosen in the Midi
+preferences. SEN Flow uses it by itself when it is installed: the piano, the
+strings, the choir, the harp and the pads are fuller than in the default one.
+It is installed into the SoundFont folder of the system (data/synth), beside
+the default SoundFont, which stays."
+packager		"Gregor B. Rosenauer <semantic.extensions@gmail.com>"
+vendor			"SEN Labs e.U."
+copyrights		{
+	"2000-2026 S. Christian Collins"
+}
+licenses		{
+	"GeneralUser GS License"
+}
+urls			{
+	"https://www.schristiancollins.com/generaluser"
+}
+source-urls		{
+	"https://github.com/mrbumpy409/GeneralUser-GS"
+}
+provides		{
+	generaluser_gs = @VERSION@
+}
+requires		{
+	haiku
+}
